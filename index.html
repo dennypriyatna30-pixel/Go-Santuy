@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dingdong: main game web gratis</title>
+<meta name="description" content="Main game web gratis langsung di browser, di HP atau komputer. Tanpa unduh, tanpa daftar.">
+<meta property="og:title" content="Dingdong"><meta property="og:description" content="Main game web gratis langsung di browser. Tanpa unduh, tanpa daftar.">
+<link rel="icon" href="aset/ikon.svg" type="image/svg+xml"><script>{let t;try{t=JSON.parse(localStorage.getItem("dd.tema"))}catch{}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme:dark)").matches?"gelap":"terang")}</script>
+<link rel="stylesheet" href="gaya.css"></head><body>
+<a class="loncat" href="#semua">Langsung ke daftar game</a>
+<header class="kepala lebar"><a class="merek" href="./"><i></i>Dingdong</a>
+<label class="cari" data-i="cari"><span class="sr">Cari game</span><input id="cari" type="search" placeholder="Cari game" autocomplete="off"></label>
+<button class="ikon" id="tema" data-i="tema" aria-label="Ganti tema terang atau gelap"></button></header>
+<main class="lebar">
+<section class="mesin" id="mesin" aria-label="Game unggulan"><a class="layar" id="layar" tabindex="-1" aria-hidden="true"></a>
+<div class="dek"><div aria-live="polite"><h1 id="unama"></h1><p id="uringkas"></p></div>
+<div class="panelt"><button class="kcl" id="prev"><span class="arc pth" data-i="kiri"></span>Mundur</button><button class="kcl" id="next"><span class="arc pth" data-i="kanan"></span>Maju</button><button class="kcl" id="acak"><span class="arc kng" data-i="acak"></span>Acak</button><a id="umain"><span class="arc mer besar" data-i="main"></span>Main</a></div></div></section>
+<section class="bagian" id="blanjut" hidden><h2>Lanjut main</h2><div class="lanjut" id="lanjut"></div></section>
+<section class="bagian" id="semua"><h2>Semua game</h2><div class="saring" id="saring" role="group" aria-label="Saring game"></div>
+<div class="rak" id="rak"></div><div class="kosong" id="kosong" hidden><p id="kteks"></p><button id="reset">Tampilkan semua game</button></div></section>
+</main>
+<footer class="kaki lebar">Gratis, tanpa daftar. Rekor dan favorit tersimpan di browser ini saja.</footer>
+<noscript><p class="lebar">Aktifkan JavaScript untuk memainkan game di situs ini.</p></noscript>
+<script src="games.js"></script><script src="umum.js"></script><script src="beranda.js"></script></body></html>

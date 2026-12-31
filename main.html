@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Main di Dingdong</title><link rel="icon" href="aset/ikon.svg" type="image/svg+xml"><script>{let t;try{t=JSON.parse(localStorage.getItem("dd.tema"))}catch{}document.documentElement.dataset.tema=t||(matchMedia("(prefers-color-scheme:dark)").matches?"gelap":"terang")}</script>
+<link rel="stylesheet" href="gaya.css"></head><body class="main">
+<header class="bar lebar"><a class="ikon" href="./" data-i="kiri" aria-label="Kembali ke daftar game"></a><h1 id="nama"></h1>
+<button class="ikon" id="tanya" data-i="tanya" aria-label="Cara main"></button><button class="ikon suka" id="suka" data-i="hati" aria-label="Favoritkan"></button><button class="ikon" id="bagi" data-i="bagi" aria-label="Bagikan"></button><button class="ikon" id="ulang" data-i="ulang" aria-label="Muat ulang game"></button><button class="ikon" id="penuh" data-i="penuh" aria-label="Layar penuh"></button></header>
+<main><div class="lebar p"><div class="pentas" id="pentas"><div class="muat" id="muat"><i></i><p id="mteks">Memuat game</p></div><button class="keluar" id="keluar" data-i="tutup" aria-label="Keluar dari layar penuh"></button></div></div>
+<div class="lebar"><section class="cara" id="cara"><div><h2>Tombol keyboard</h2><dl id="tombol"></dl></div><div class="untuk-hp"><h2>Di layar sentuh</h2><p class="sen" id="sentuh"></p><p class="cat" id="cat"></p></div></section>
+<section class="bagian"><h2>Main yang lain</h2><div class="rak" id="lain"></div></section></div></main>
+<footer class="kaki lebar"><a href="./">Lihat semua game</a></footer><div id="info" role="status"></div>
+<script src="games.js"></script><script src="umum.js"></script><script src="main.js"></script></body></html>

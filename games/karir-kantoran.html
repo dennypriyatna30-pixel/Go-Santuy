@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karir Kantoran: Dari Nganggur Jadi Bos</title>
+<meta name="claude:search" content="Game RPG teks tentang karier kantoran. Pemain mulai sebagai pengangguran, mengatur energi, stres, skill dan reputasi, menghadapi kejadian acak dan pertarungan promosi bergiliran sampai jadi bos. Tampilan responsif untuk ponsel dan desktop, mirip game simulasi life sim.">
+<style>
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#2a2622;--mut:#7a7168;--ac:#e0642b;--ac2:#2b7de0;--ok:#2e9e5b;--bad:#d43f3f;--bd:#e3dccd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17151a;--card:#232028;--ink:#f1ece4;--mut:#a39b92;--bd:#38333f}}
+:root[data-theme="dark"]{--bg:#17151a;--card:#232028;--ink:#f1ece4;--mut:#a39b92;--bd:#38333f}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.app{max-width:960px;margin:0 auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:760px){.app{grid-template-columns:320px 1fr;align-items:start}.hd{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hd h1{font-size:18px;margin:0}.hd small{color:var(--mut)}
+.hero{text-align:center}.sc{width:100%;max-width:340px;border-radius:14px;display:block;margin:0 auto}#mb>svg,.vs svg{display:block;margin:0 auto 4px}.av{font-size:64px;line-height:1}
+.rank{font-weight:700;font-size:20px;margin:4px 0}
+.st{display:grid;gap:8px;margin-top:10px;text-align:left}
+.bar{font-size:13px}.bar div.t{height:10px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .3s}
+.row{display:flex;justify-content:space-between}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer;min-height:44px;text-align:left}
+button:hover:not(:disabled){border-color:var(--ac)}button:disabled{opacity:.45;cursor:not-allowed}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac);text-align:center;font-weight:600}
+button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,var(--card))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.grid b{display:block}.grid span{font-size:12px;color:var(--mut)}
+.log{max-height:170px;overflow:auto;font-size:14px;color:var(--mut);display:grid;gap:4px;margin-top:12px;border-top:1px dashed var(--bd);padding-top:10px}
+.log p{margin:0}.log p:first-child{color:var(--ink)}
+.slots{display:flex;gap:6px;align-items:center;margin-bottom:10px;font-weight:600}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--bd)}.dot.a{background:var(--ac)}
+#m{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
+#m.s{display:flex}
+#m .box{background:var(--card);border-radius:18px;padding:18px;max-width:460px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:10px}
+#m h2{margin:0;font-size:20px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center}.vs .av{font-size:44px}
+.ft{color:var(--mut);font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hd"><div><h1>💼 Karir Kantoran</h1><small>Dari nganggur sampai jadi Bos</small></div><div style="display:flex;gap:6px"><button id="snd" onclick="tg()" style="padding:8px 12px">🔊</button><button onclick="reset()" style="padding:8px 12px">↺ Ulang</button></div></div>
+<div class="card hero" id="side"></div>
+<div class="card" id="main"></div>
+<div class="ft" style="grid-column:1/-1">Progres tersimpan otomatis di browser ini.</div>
+</div>
+<div id="m"><div class="box" id="mb"></div></div>
+<script>
+const R=[
+{n:"Pengangguran",e:"🛋️",pay:0,sk:0,rp:0,boss:"-"},
+{n:"Magang",e:"📎",pay:80000,sk:6,rp:0,boss:"HRD Galak"},
+{n:"Staf",e:"💼",pay:150000,sk:18,rp:10,boss:"Kepala Tim"},
+{n:"Senior Staf",e:"🖥️",pay:250000,sk:35,rp:25,boss:"Supervisor Perfeksionis"},
+{n:"Supervisor",e:"📋",pay:400000,sk:55,rp:45,boss:"Manager Senior"},
+{n:"Manager",e:"📊",pay:650000,sk:80,rp:70,boss:"Direktur Dingin"},
+{n:"Direktur",e:"🏢",pay:1000000,sk:105,rp:100,boss:"Dewan Komisaris"},
+{n:"BOS / CEO",e:"👑",pay:2000000,sk:0,rp:0,boss:"-"}];
+const SHOP=[
+{id:"kopi",n:"☕ Kopi Susu",d:"+25 energi",c:20000,use:1},
+{id:"kursus",n:"🎓 Kursus Online",d:"Belajar +50% lebih efektif",c:200000},
+{id:"baju",n:"👔 Kemeja Rapi",d:"Networking +50%",c:150000},
+{id:"laptop",n:"💻 Laptop Kencang",d:"Gaji kerja +20%",c:500000},
+{id:"kursi",n:"🪑 Kursi Ergonomis",d:"Kerja lebih hemat energi",c:300000}];
+const EV=[
+{t:"Bos meminta kamu lembur malam ini. Tidak ada uang lembur, tapi dia melihat.",c:[{l:"Ambil lembur",f:{energy:-25,rep:6,stress:8},m:"Bos terkesan, tapi badanmu remuk."},{l:"Pulang tepat waktu",f:{stress:-3},m:"Kamu pulang. Bos cemberut sedikit."}]},
+{t:"Teman kantor mengajak ghibah soal rekan kerja.",c:[{l:"Ikut ghibah",f:{stress:-8,rep:-4},m:"Seru, tapi gosipnya menyebar."},{l:"Tolak halus",f:{rep:3},m:"Kamu dianggap profesional."}]},
+{t:"Ada sisa nasi box dari rapat. Gratis!",c:[{l:"Embat",f:{energy:15,money:15000},m:"Hemat uang makan hari ini."}]},
+{t:"Klien marah-marah ke tim kamu lewat telepon.",c:[{l:"Hadapi dengan tenang",f:{skill:4,stress:10,rep:4},m:"Klien reda. Kamu belajar banyak."},{l:"Oper ke rekan",f:{rep:-5},m:"Rekanmu mencatatnya."}]},
+{t:"Ada lowongan proyek sampingan lewat kenalan.",c:[{l:"Ambil proyek",f:{money:120000,energy:-20,skill:2},m:"Dompet tebal sedikit."},{l:"Lewatkan",f:{},m:"Fokus saja ke jalur utama."}]},
+{t:"Printer kantor rusak. Semua orang menatapmu.",c:[{l:"Coba perbaiki",f:{skill:3,rep:3,stress:4},m:"Ajaib, printer hidup lagi!"},{l:"Pura-pura sibuk",f:{},m:"Selamat. Kali ini."}]},
+{t:"Kamu menemukan voucher kopi di laci meja.",c:[{l:"Pakai",f:{energy:20,stress:-5},m:"Hidup terasa indah."}]},
+{t:"Rapat dadakan jam 5 sore tanpa agenda jelas.",c:[{l:"Aktif bicara",f:{rep:5,energy:-10},m:"Ide kamu dicatat notulen."},{l:"Diam sambil main HP",f:{stress:-4,rep:-2},m:"Aman, tapi tak terlihat."}]}];
+const OF=[{sh:"#8a8a8a",hs:0},{sh:"#f4f4f4",cr:1},{sh:"#4a8fd0",tie:"#c0392b"},{sh:"#4a8fd0",tie:"#222",gl:1},{sh:"#5a6b78",tie:"#e0a030",gl:1},{sh:"#3d4450",tie:"#c0392b",gl:1},{sh:"#1c1c24",tie:"#d4af37",gl:1},{sh:"#1c1c24",tie:"#d4af37",gl:1,hat:1}];
+const FR=[{sk:"#c98f68",hr:"#111",sh:"#e07a5f",tie:"#fff"},{sk:"#f1d0b0",hr:"#8a4b20",sh:"#81b29a",hs:1},{sk:"#8d5a3b",hr:"#222",sh:"#f2cc8f",tie:"#555"}];
+const SK=["#f0c9a0","#c98f68","#8d5a3b"],HR=["#222","#777","#5a3a1c","#ddd"];
+function bossLook(k){return{mood:1,gl:k%2,sh:"#2d2f3a",tie:"#8e1b1b",sk:SK[k%3],hr:HR[k%4]}}
+function person(o,w=90){o=Object.assign({sk:"#f0c9a0",hr:"#2b1d16",sh:"#888",tie:"",gl:0,cr:0,mood:0,hat:0,hs:0},o);
+ const eye=[42,58].map(x=>`<circle cx="${x}" cy="44" r="2.6" fill="#222"/>`).join("");
+ const brow=o.mood==1?`<path d="M36 36L47 40M64 36L53 40" stroke="#222" stroke-width="3" stroke-linecap="round"/>`:"";
+ const mp=o.mood==1?"M42 58Q50 52 58 58":"M42 53Q50 60 58 53";
+ return `<svg viewBox="0 0 100 120" width="${w}" height="${w*1.2}" aria-hidden="true">${o.hs?`<rect x="26" y="28" width="48" height="46" rx="18" fill="${o.hr}"/>`:""}<rect x="12" y="72" width="14" height="36" rx="7" fill="${o.sh}"/><rect x="74" y="72" width="14" height="36" rx="7" fill="${o.sh}"/><circle cx="19" cy="110" r="6" fill="${o.sk}"/><circle cx="81" cy="110" r="6" fill="${o.sk}"/><rect x="22" y="68" width="56" height="52" rx="14" fill="${o.sh}"/><rect x="44" y="58" width="12" height="14" fill="${o.sk}"/>${o.tie?`<polygon points="38,68 50,84 62,68" fill="#fff"/><polygon points="47,76 53,76 55,100 50,106 45,100" fill="${o.tie}"/>`:""}${o.cr?`<path d="M40 68L50 96L60 68" stroke="#e0642b" stroke-width="3" fill="none"/><rect x="45" y="96" width="10" height="12" rx="2" fill="#fff" stroke="#e0642b"/>`:""}<circle cx="50" cy="42" r="22" fill="${o.sk}"/><path d="M28 40Q28 14 50 14Q72 14 72 40Q64 27 50 27Q36 27 28 40Z" fill="${o.hr}"/>${eye}${brow}<path d="${mp}" stroke="#7a2e2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>${o.gl?`<g stroke="#222" stroke-width="2" fill="none"><circle cx="42" cy="44" r="7"/><circle cx="58" cy="44" r="7"/><path d="M49 44h2"/></g>`:""}${o.hat?`<polygon points="34,18 38,2 46,12 50,0 54,12 62,2 66,18" fill="#f2c230" stroke="#c9961a"/>`:""}</svg>`}
+function scene(){const r=s.rank,bg=["#cdd6e0","#dfe9f3","#e6e0cf","#d8e6dc","#e9dcd8","#d9d7ec","#cfd9e8","#f3e2a9"][r];
+ const fn=s.fr>=30?3:s.fr>=15?2:s.fr>=1?1:0,P=[[4,64],[148,64],[110,50]];
+ let f="";for(let i=0;i<fn;i++)f+=`<g transform="translate(${P[i][0]},${P[i][1]})">${person(FR[i],42)}</g>`;
+ const fur=r?`<rect x="35" y="100" width="130" height="8" rx="3" fill="#7a5230"/><rect x="40" y="108" width="120" height="42" fill="#8f6339"/><rect x="85" y="88" width="30" height="12" rx="2" fill="#333"/>`:`<rect x="36" y="100" width="128" height="50" rx="14" fill="#8a6f9e"/><rect x="28" y="92" width="20" height="58" rx="9" fill="#9b82b0"/><rect x="152" y="92" width="20" height="58" rx="9" fill="#9b82b0"/>`;
+ return `<svg viewBox="0 0 200 150" class="sc" role="img" aria-label="${R[r].n}"><rect width="200" height="150" fill="${bg}"/><rect x="140" y="10" width="50" height="40" rx="4" fill="#bfe3ff" stroke="#fff" stroke-width="4"/><rect y="128" width="200" height="22" fill="#00000018"/>${f}<g transform="translate(55,14)">${person(OF[r],90)}</g>${fur}</svg>`}
+const KEY="karir_v1";
+let s,B=null;
+const $=i=>document.getElementById(i);
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function beep(f=520,d=.1,ty="sine"){if(!s||!s.snd)return;try{const c=beep.c||(beep.c=new(window.AudioContext||window.webkitAudioContext)());const o=c.createOscillator(),g=c.createGain();o.type=ty;o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
+function tg(){s.snd=s.snd?0:1;save();draw();beep(600)}
+function fresh(){return{day:1,slots:3,money:50000,energy:100,stress:0,skill:0,rep:0,rank:0,fr:0,path:"",snd:1,items:{},kopi:0,log:["Selamat datang! Kamu baru lulus dan nganggur. Waktunya cari kerja."]}}
+function load(){try{const d=localStorage.getItem(KEY);if(d)return Object.assign(fresh(),JSON.parse(d))}catch(e){}return fresh()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function reset(){if(!s.over&&!confirm("Mulai ulang dari awal?"))return;s=fresh();save();modal(null);draw()}
+function lg(t){beep(500);s.log.unshift(t);s.log=s.log.slice(0,25)}
+function fx(f){for(const k in f){s[k]+=f[k]}
+ s.energy=cl(s.energy,0,100);s.stress=cl(s.stress,0,100);s.skill=Math.max(0,s.skill);s.rep=Math.max(0,s.rep)}
+function modal(h){const m=$("m");if(h==null){m.classList.remove("s");return}$("mb").innerHTML=h;m.classList.add("s")}
+function bar(l,v,mx,c,txt){return `<div class="bar"><div class="row"><span>${l}</span><b>${txt||Math.round(v)+"/"+mx}</b></div><div class="t"><i style="width:${cl(v/mx*100,0,100)}%;background:${c}"></i></div></div>`}
+let tab="aksi";
+function draw(){
+ const r=R[s.rank],nx=R[s.rank+1];$("snd").textContent=s.snd?"🔊":"🔇";
+ $("side").innerHTML=`${scene()}<div class="rank">${r.n}</div>${s.path?`<div style="color:var(--ac);font-weight:600">${s.path=="tek"?"🔧 Ahli Teknis":"🎖️ Pemimpin Tim"}</div>`:""}<div style="color:var(--mut)">Hari ${s.day} · Gaji ${rp(r.pay)}/kerja</div>
+ <div class="st">${bar("⚡ Energi",s.energy,100,"var(--ok)")}${bar("😵 Stres",s.stress,100,"var(--bad)")}
+ ${bar("🧠 Skill",s.skill,nx?Math.max(nx.sk,1):100,"var(--ac2)",s.skill+(nx?"/"+nx.sk:""))}
+ ${bar("🤝 Reputasi",s.rep,nx?Math.max(nx.rp,1):100,"var(--ac)",s.rep+(nx?"/"+nx.rp:""))}
+ <div class="row"><span>💰 Uang</span><b>${rp(s.money)}</b></div>${s.rank?`<div class="row"><span>👥 Pertemanan kantor</span><b>${s.fr}${s.fr>=25?" ✨":""}</b></div>`:""}</div>`;
+ const dots=[0,1,2].map(i=>`<span class="dot ${i<s.slots?"a":""}"></span>`).join("");
+ let h=`<div class="tabs"><button class="${tab=="aksi"?"on":""}" onclick="tab='aksi';draw()">🎯 Aksi</button><button class="${tab=="toko"?"on":""}" onclick="tab='toko';draw()">🛒 Toko</button></div>`;
+ if(tab=="aksi"){
+  const w=s.rank>0,can=s.slots>0;
+  h+=`<div class="slots">Waktu hari ini: ${dots}<span style="color:var(--mut);font-weight:400;font-size:13px">(pagi · siang · malam)</span></div><div class="grid">`;
+  if(w)h+=btn("work","💼 Kerja","Gaji + skill, capek",can);
+  else h+=btn("free","🛵 Kerja Lepas","Uang cepat, capek",can);
+  if(w)h+=btn("free","🛵 Proyek Sampingan","Uang tambahan",can);
+  h+=btn("study","📚 Belajar","Skill naik",can)+btn("net","🤝 Networking","Reputasi naik (-Rp20rb)",can)+(w?btn("chat","☕ Ngobrol Rekan","Teman +5, stres turun",can):"")+btn("rest","😴 Istirahat","Energi pulih, stres turun",can);
+  if(nx){const ok=s.skill>=nx.sk&&s.rep>=nx.rp;h+=`<button class="p" style="grid-column:1/-1" ${can&&ok?"":"disabled"} onclick="promo()">${s.rank?"⭐ Ajukan Promosi":"📨 Lamar Kerja"} → ${nx.n}<br><small>Butuh skill ${nx.sk} & reputasi ${nx.rp} · lawan: ${nx.boss}</small></button>`}
+  h+=`</div>`;
+ }else{
+  h+=`<div class="grid">`+SHOP.map(i=>{const own=!i.use&&s.items[i.id];return `<button ${own||s.money<i.c?"disabled":""} onclick="buy('${i.id}')"><b>${i.n}</b><span>${i.d}</span><br><b>${own?"✔ Dimiliki":rp(i.c)}</b></button>`}).join("")+`</div>`;
+  if(s.kopi)h+=`<p>☕ Stok kopi: ${s.kopi} (dipakai di pertarungan promosi)</p>`;
+ }
+ h+=`<div class="log">${s.log.map(t=>`<p>${t}</p>`).join("")}</div>`;
+ $("main").innerHTML=h;
+}
+function btn(a,t,d,en){return `<button ${en?"":"disabled"} onclick="act('${a}')"><b>${t}</b><span>${d}</span></button>`}
+function buy(id){const i=SHOP.find(x=>x.id==id);if(s.money<i.c)return;s.money-=i.c;
+ if(i.use){s.kopi++;lg("Beli kopi, simpan untuk pertarungan.")}else{s.items[id]=1;lg("Membeli "+i.n+".")}save();draw()}
+function act(a){
+ if(s.slots<=0)return;
+ const it=s.items,cost={work:it.kursi?16:25,free:20,study:15,net:15,chat:10,rest:0}[a];
+ if(a!="rest"&&s.energy<cost){lg("Energi kurang. Istirahat dulu!");draw();return}
+ if(a=="work"){const p=R[s.rank].pay*(it.laptop?1.2:1);fx({money:p,energy:-cost,stress:8,skill:2,rep:1});lg(`Kerja keras seharian. +${rp(p)}`)}
+ if(a=="free"){const p=50000+s.skill*1200;fx({money:p,energy:-cost,stress:5,skill:1});lg(`Garap proyek lepas. +${rp(p)}`)}
+ if(a=="study"){const g=Math.round(4*(it.kursus?1.5:1)*(s.path=="tek"?1.3:1));fx({energy:-cost,stress:3,skill:g});lg(`Belajar tekun. Skill +${g}`)}
+ if(a=="net"){const g=Math.round(4*(it.baju?1.5:1)*(s.path=="pim"?1.3:1));fx({money:-20000,energy:-cost,rep:g});lg(`Kopdar dan kenalan. Reputasi +${g}`)}
+ if(a=="chat"){fx({energy:-cost,stress:-6});s.fr+=5;lg("Ngopi bareng rekan kerja. Pertemanan +5")}
+ if(a=="rest"){fx({energy:35,stress:-15});lg("Rebahan dulu, isi ulang tenaga.")}
+ endSlot();
+}
+function endSlot(){
+ s.slots--;save();
+ if(Math.random()<.4)return event();
+ after();
+}
+function after(){
+ if(s.stress>=100)return over("🤯 Burnout!","Stresmu menembus batas. Kamu resign dan mengasingkan diri ke gunung.");
+ if(s.slots<=0)endDay();
+ save();draw();
+}
+function endDay(){
+ s.day++;s.slots=3;if(s.fr>=25){s.rep++;lg("Teman-temanmu membicarakan hal baik soal kamu. Reputasi +1")}s.money-=30000;s.energy=cl(s.energy+30,0,100);s.stress=cl(s.stress-5,0,100);
+ lg(`Hari ${s.day} dimulai. Biaya hidup -Rp30.000.`);
+ if(s.money<-300000)over("🏚️ Diusir dari kos","Utangmu terlalu besar. Pemilik kos menyuruhmu pulang kampung.");
+}
+function event(){
+ const e=EV[Math.floor(Math.random()*EV.length)];
+ modal(`<h2>📣 Kejadian!</h2><p>${e.t}</p>`+e.c.map((c,i)=>`<button onclick="pick(${EV.indexOf(e)},${i})">${c.l}</button>`).join(""));
+}
+function pick(ei,ci){const c=EV[ei].c[ci];fx(c.f);lg("✦ "+c.m);modal(null);after()}
+function over(t,d){s.over=1;save();modal(`<h2>${t}</h2><p>${d}</p><p>Bertahan ${s.day} hari. Pangkat akhir: ${R[s.rank].n}.</p><button class="p" onclick="s=fresh();save();modal(null);draw()">Main lagi</button>`)}
+/* Pertarungan promosi */
+function promo(){
+ const nx=R[s.rank+1];
+ if(s.energy<15){lg("Energi terlalu rendah untuk wawancara.");draw();return}
+ s.energy-=15;
+ const emax=60+s.rank*28,pmax=50+Math.round(s.energy/2);
+ B={e:emax,em:emax,p:pmax,pm:pmax,k:s.kopi?Math.min(2,s.kopi):0,boss:nx.boss,rk:s.rank+1,log:"Pertarungan dimulai!"};
+ battle();
+}
+function battle(){
+ const hp=(v,m,c)=>`<div class="bar"><div class="t"><i style="width:${cl(v/m*100,0,100)}%;background:${c}"></i></div>${Math.max(0,Math.round(v))}/${m}</div>`;
+ modal(`<h2>⚔️ Wawancara Promosi</h2><div class="vs"><div>${person(OF[s.rank],72)}Kamu${hp(B.p,B.pm,"var(--ok)")}</div><div>${person(bossLook(B.rk),72)}${B.boss}${hp(B.e,B.em,"var(--bad)")}</div></div><p style="text-align:center;color:var(--mut);margin:0">${B.log}</p>
+ <div class="grid"><button onclick="mv('pres')"><b>🎤 Presentasi</b><span>Dmg kuat, bervariasi</span></button><button onclick="mv('data')"><b>📈 Data</b><span>Dmg stabil</span></button><button onclick="mv('kar')"><b>😎 Karisma</b><span>Berisiko, andalkan reputasi</span></button><button ${B.k?"":"disabled"} onclick="mv('kopi')"><b>☕ Kopi (${B.k})</b><span>Pulihkan +25</span></button><button ${s.fr>=20&&!B.h?"":"disabled"} onclick="mv('tmn')"><b>🤝 Minta Bantuan</b><span>Sekali, butuh teman ≥20</span></button></div>`);
+}
+function mv(k){
+ const rd=n=>Math.floor(Math.random()*n);let d=0,t="";
+ if(k=="pres"){d=10+s.skill*.25+rd(9);t=`Presentasimu memukau! -${Math.round(d)}`}
+ if(k=="data"){d=9+s.skill*.2+rd(4);t=`Datamu tak terbantahkan. -${Math.round(d)}`}
+ if(k=="kar"){if(Math.random()<.45+Math.min(.35,s.rep/300)){d=16+s.rep*.35;t=`Karismamu memikat! -${Math.round(d)}`}else t="Candaanmu garing. Meleset."}
+ if(k=="kopi"){B.k--;if(s.kopi>0)s.kopi--;B.p=Math.min(B.pm,B.p+25);t="Seruput kopi. Mental pulih."}
+ if(k=="tmn"){B.h=1;d=20+s.fr*.3;t=`Rekan kantor membelamu di rapat! -${Math.round(d)}`}
+ beep(d?700:200,.08);B.e-=d;
+ if(B.e<=0){win();return}
+ const ed=7+B.rk*3+rd(7);B.p-=ed;t+=` Lawan menekan: -${ed}`;B.log=t;
+ if(B.p<=0){lose();return}
+ battle();
+}
+function win(){
+ s.rank=B.rk;[520,660,780,1040].forEach((f,i)=>setTimeout(()=>beep(f,.15,"square"),i*130));const bonus=R[s.rank].pay*2;fx({money:bonus,stress:-10,energy:0});
+ lg(`🎉 Promosi jadi ${R[s.rank].n}! Bonus ${rp(bonus)}`);
+ if(s.rank==7){s.over=1;save();modal(`<h2>👑 KAMU JADI BOS!</h2>${person(OF[7],120)}<p>Dari pengangguran menjadi CEO dalam ${s.day} hari. Seluruh kantor bertepuk tangan, dan kopi hari ini gratis selamanya.</p><button class="p" onclick="s=fresh();save();modal(null);draw()">Main lagi</button>`);draw();return}
+ save();modal(`<h2>🎉 Selamat!</h2>${person(OF[s.rank],110)}<p>Kamu kini <b>${R[s.rank].n}</b>. Bonus ${rp(bonus)}. Gaji naik jadi ${rp(R[s.rank].pay)} per kerja.</p><button class="p" onclick="${s.rank==2?"pathPick()":"modal(null);endSlot2()"}">Lanjut</button>`);
+}
+function endSlot2(){endSlot()}
+function pathPick(){modal(`<h2>🧭 Pilih Jalur Karier</h2><p>Kamu sudah jadi Staf. Mau ke arah mana?</p><button onclick="setPath('tek')"><b>🔧 Ahli Teknis</b><br><span style="color:var(--mut)">Belajar 30% lebih efektif</span></button><button onclick="setPath('pim')"><b>🎖️ Pemimpin Tim</b><br><span style="color:var(--mut)">Networking 30% lebih efektif</span></button>`)}
+function setPath(p){s.path=p;lg("Kamu memilih jalur "+(p=="tek"?"Ahli Teknis.":"Pemimpin Tim."));modal(null);endSlot2()}
+function lose(){
+ beep(180,.4,"sawtooth");fx({stress:18,money:-20000});lg("😞 Gagal di wawancara. Latihan lagi, ya.");modal(`<h2>😞 Kalah...</h2><p>${B.boss} menolak promosimu. Stres +18, uang -Rp20.000. Tingkatkan skill dan reputasi, lalu coba lagi.</p><button class="p" onclick="modal(null);endSlot2()">Lanjut</button>`);
+}
+s=load();if(s.over)s=fresh();draw();
+</script>
+</body>
+</html>
