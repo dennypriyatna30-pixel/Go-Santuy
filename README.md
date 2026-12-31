@@ -1,6 +1,6 @@
 # Go-Santuy
 
-Situs game web gratis (nama tampilan: Dingdong). Semua file statis, jadi bisa langsung jalan di GitHub Pages tanpa proses build.
+Situs game web gratis. Semua file statis, jadi bisa langsung jalan di GitHub Pages tanpa proses build.
 
 ## Mengaktifkan situs
 

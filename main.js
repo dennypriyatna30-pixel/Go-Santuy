@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),g=game(new URLSearchParams(location.search).get('g'));
 if(!g)location.replace('./');else{
-document.title=g.nama+' | Dingdong';$('#nama').textContent=g.nama;
+document.title=g.nama+' | Go Santuy';$('#nama').textContent=g.nama;
 simpan.tulis('riwayat',[g.id,...simpan.baca('riwayat',[]).filter(x=>x!==g.id)].slice(0,8));
 const P=$('#pentas'),info=t=>{const e=$('#info');e.textContent=t;e.classList.add('on');clearTimeout(info.t);info.t=setTimeout(()=>e.classList.remove('on'),2200)};
 let F;function muat(){F?.remove();$('#muat').classList.remove('selesai');$('#mteks').textContent=g.berat?'Memuat dunia 3D, tunggu sebentar':'Memuat game';F=document.createElement('iframe');F.title=g.nama;F.allow='fullscreen; autoplay; gamepad';F.onload=()=>{$('#muat').classList.add('selesai');F.focus({preventScroll:true})};F.src=`games/${g.id}.html`;P.prepend(F)}
